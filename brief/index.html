@@ -372,7 +372,7 @@ function progress(){
     return '<li class="'+cls+'" onclick="jump('+i+')"><span class="n">'+(done&&i!==cur?'✓':(i+1))+'</span>'+s.title.replace(/｜/,' ')+'</li>';
   }).join('');
 }
-function jump(i){if(i<=cur){cur=i;render();scrollTop0();}}
+function jump(i){cur=Math.max(0,Math.min(LAST,i));render();scrollTop0();}
 
 function esc(s){return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;');}
 function av(s){return (s||'').replace(/"/g,'&quot;');}
