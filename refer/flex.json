@@ -1,161 +1,52 @@
 {
   "type": "flex",
-  "altText": "我家是菩語做的——推薦給你｜菩語國際設計 轉介紹禮遇",
+  "altText": "我家是菩語做的——推薦給你｜菩語國際設計 轉介紹",
   "contents": {
-    "type": "carousel",
-    "contents": [
-      {
-        "type": "bubble",
-        "size": "mega",
-        "hero": {
-          "type": "image",
-          "url": "https://vivian66323-afk.github.io/puyu-quiz/card/flex-space-hero.png?v=1",
-          "size": "full",
-          "aspectRatio": "1:1",
-          "aspectMode": "cover"
+    "type": "bubble",
+    "size": "mega",
+    "hero": {
+      "type": "image",
+      "url": "https://vivian66323-afk.github.io/puyu-quiz/card/flex-furong-bed.png?v=1",
+      "size": "full",
+      "aspectRatio": "1:1",
+      "aspectMode": "cover"
+    },
+    "body": {
+      "type": "box",
+      "layout": "vertical",
+      "spacing": "sm",
+      "backgroundColor": "#1A1613",
+      "paddingAll": "16px",
+      "contents": [
+        { "type": "text", "text": "菩語國際設計　PURELY DESIGN", "size": "xs", "color": "#C9A96A" },
+        { "type": "text", "text": "我家，是菩語做的。", "size": "xl", "weight": "bold", "color": "#F3EFE8", "margin": "sm" },
+        { "type": "separator", "color": "#3A352C", "margin": "md" },
+        { "type": "text", "text": "如果你也正在整理家，把他們推薦給你。加 LINE 說是朋友介紹，你享免費到府丈量＋初步空間規劃＋優先排程。", "size": "sm", "color": "#D9C6A5", "wrap": true, "margin": "md" },
+        { "type": "text", "text": "讓空間，知道自己是誰。", "size": "sm", "color": "#C9A96A", "align": "center", "margin": "md" }
+      ]
+    },
+    "footer": {
+      "type": "box",
+      "layout": "horizontal",
+      "spacing": "sm",
+      "backgroundColor": "#1A1613",
+      "paddingAll": "16px",
+      "paddingTop": "0px",
+      "contents": [
+        {
+          "type": "box", "layout": "vertical", "flex": 1, "backgroundColor": "#C9A96A", "cornerRadius": "8px",
+          "paddingTop": "11px", "paddingBottom": "11px",
+          "action": { "type": "uri", "label": "分享給朋友", "uri": "https://liff.line.me/2011689768-2u6FYWUD" },
+          "contents": [ { "type": "text", "text": "分享給朋友", "align": "center", "size": "sm", "weight": "bold", "color": "#1E1A12" } ]
         },
-        "body": {
-          "type": "box",
-          "layout": "vertical",
-          "spacing": "sm",
-          "backgroundColor": "#1A1613",
-          "paddingAll": "16px",
-          "contents": [
-            { "type": "text", "text": "菩語國際設計　PURELY DESIGN", "size": "xs", "color": "#C9A96A" },
-            { "type": "text", "text": "我家，是菩語做的。", "size": "xl", "weight": "bold", "color": "#F3EFE8", "margin": "sm" },
-            { "type": "separator", "color": "#3A352C", "margin": "md" },
-            { "type": "text", "text": "如果你也正在整理家，把他們推薦給你。", "size": "sm", "color": "#D9C6A5", "wrap": true, "margin": "md" },
-            { "type": "text", "text": "讓空間，知道自己是誰。", "size": "sm", "color": "#C9A96A", "align": "center", "margin": "md" }
-          ]
-        },
-        "footer": {
-          "type": "box",
-          "layout": "horizontal",
-          "spacing": "sm",
-          "backgroundColor": "#1A1613",
-          "paddingAll": "16px",
-          "paddingTop": "0px",
-          "contents": [
-            {
-              "type": "box", "layout": "vertical", "flex": 1, "backgroundColor": "#C9A96A", "cornerRadius": "8px",
-              "paddingTop": "11px", "paddingBottom": "11px",
-              "action": { "type": "uri", "label": "分享給朋友", "uri": "https://liff.line.me/2011689768-2u6FYWUD" },
-              "contents": [ { "type": "text", "text": "分享給朋友", "align": "center", "size": "sm", "weight": "bold", "color": "#1E1A12" } ]
-            },
-            {
-              "type": "box", "layout": "vertical", "flex": 1, "borderWidth": "1px", "borderColor": "#C9A96A", "cornerRadius": "8px",
-              "paddingTop": "11px", "paddingBottom": "11px",
-              "action": { "type": "uri", "label": "加菩語 LINE", "uri": "https://line.me/R/ti/p/@nkt7460n" },
-              "contents": [ { "type": "text", "text": "加菩語 LINE", "align": "center", "size": "sm", "weight": "bold", "color": "#E7D7B4" } ]
-            }
-          ]
-        },
-        "styles": { "hero": { "backgroundColor": "#1A1613" }, "body": { "backgroundColor": "#1A1613" }, "footer": { "backgroundColor": "#1A1613" } }
-      },
-
-      {
-        "type": "bubble",
-        "size": "mega",
-        "hero": {
-          "type": "image",
-          "url": "https://vivian66323-afk.github.io/puyu-quiz/card/flex-furong-bed.png?v=1",
-          "size": "full",
-          "aspectRatio": "1:1",
-          "aspectMode": "cover"
-        },
-        "body": {
-          "type": "box",
-          "layout": "vertical",
-          "spacing": "sm",
-          "backgroundColor": "#1A1613",
-          "paddingAll": "16px",
-          "contents": [
-            { "type": "text", "text": "FOR YOU　給被介紹的你", "size": "xs", "color": "#A6854E", "weight": "bold" },
-            { "type": "text", "text": "一份朋友介紹的禮遇", "size": "lg", "weight": "bold", "color": "#E7D7B4" },
-            { "type": "separator", "color": "#3A352C", "margin": "sm" },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "md", "contents": [
-              { "type": "text", "text": "◆", "size": "xs", "color": "#C9A96A", "flex": 0 },
-              { "type": "text", "text": "免費到府丈量", "size": "sm", "color": "#F3EFE8", "wrap": true } ] },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "md", "contents": [
-              { "type": "text", "text": "◆", "size": "xs", "color": "#C9A96A", "flex": 0 },
-              { "type": "text", "text": "初步空間規劃建議", "size": "sm", "color": "#F3EFE8", "wrap": true } ] },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "md", "contents": [
-              { "type": "text", "text": "◆", "size": "xs", "color": "#C9A96A", "flex": 0 },
-              { "type": "text", "text": "優先排程", "size": "sm", "color": "#F3EFE8", "wrap": true } ] },
-            { "type": "separator", "color": "#3A352C", "margin": "md" },
-            { "type": "text", "text": "加 LINE 後說是哪位朋友介紹——你享這份禮遇，介紹你的朋友也會收到一份菩語居家香氛。", "size": "xs", "color": "#B4AA98", "wrap": true, "margin": "md" }
-          ]
-        },
-        "footer": {
-          "type": "box",
-          "layout": "vertical",
-          "backgroundColor": "#1A1613",
-          "paddingAll": "16px",
-          "paddingTop": "0px",
-          "contents": [
-            {
-              "type": "box", "layout": "vertical", "backgroundColor": "#C9A96A", "cornerRadius": "8px",
-              "paddingTop": "11px", "paddingBottom": "11px",
-              "action": { "type": "uri", "label": "加菩語 LINE", "uri": "https://line.me/R/ti/p/@nkt7460n" },
-              "contents": [ { "type": "text", "text": "加菩語 LINE，聊聊你家", "align": "center", "size": "sm", "weight": "bold", "color": "#1E1A12" } ]
-            }
-          ]
-        },
-        "styles": { "hero": { "backgroundColor": "#1A1613" }, "body": { "backgroundColor": "#1A1613" }, "footer": { "backgroundColor": "#1A1613" } }
-      },
-
-      {
-        "type": "bubble",
-        "size": "mega",
-        "hero": {
-          "type": "image",
-          "url": "https://vivian66323-afk.github.io/puyu-quiz/card/flex-work-drawer.png?v=1",
-          "size": "full",
-          "aspectRatio": "1:1",
-          "aspectMode": "cover"
-        },
-        "body": {
-          "type": "box",
-          "layout": "vertical",
-          "spacing": "sm",
-          "backgroundColor": "#1A1613",
-          "paddingAll": "16px",
-          "contents": [
-            { "type": "text", "text": "WHY 菩語", "size": "xs", "color": "#C9A96A", "weight": "bold" },
-            { "type": "text", "text": "為什麼放心推薦", "size": "lg", "weight": "bold", "color": "#E7D7B4" },
-            { "type": "separator", "color": "#3A352C", "margin": "sm" },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "sm", "contents": [
-              { "type": "text", "text": "01", "size": "sm", "color": "#C9A96A", "weight": "bold", "flex": 0 },
-              { "type": "text", "text": "先懂生活，再談風格", "size": "sm", "color": "#F3EFE8", "wrap": true } ] },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "sm", "contents": [
-              { "type": "text", "text": "02", "size": "sm", "color": "#C9A96A", "weight": "bold", "flex": 0 },
-              { "type": "text", "text": "看不見的地方，決定住得久不久", "size": "sm", "color": "#F3EFE8", "wrap": true } ] },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "sm", "contents": [
-              { "type": "text", "text": "03", "size": "sm", "color": "#C9A96A", "weight": "bold", "flex": 0 },
-              { "type": "text", "text": "完工，不是句點", "size": "sm", "color": "#F3EFE8", "wrap": true } ] },
-            { "type": "separator", "color": "#3A352C", "margin": "md" },
-            { "type": "box", "layout": "baseline", "spacing": "sm", "margin": "md", "contents": [
-              { "type": "text", "text": "🏆", "size": "sm", "flex": 0 },
-              { "type": "text", "text": "iF 2023・MUSE 2023 三金", "size": "sm", "color": "#E7D7B4", "wrap": true } ] }
-          ]
-        },
-        "footer": {
-          "type": "box",
-          "layout": "vertical",
-          "backgroundColor": "#1A1613",
-          "paddingAll": "16px",
-          "paddingTop": "0px",
-          "contents": [
-            {
-              "type": "box", "layout": "vertical", "backgroundColor": "#C9A96A", "cornerRadius": "8px",
-              "paddingTop": "11px", "paddingBottom": "11px",
-              "action": { "type": "uri", "label": "看菩語作品", "uri": "https://www.purely2006.com/design-works" },
-              "contents": [ { "type": "text", "text": "看菩語作品", "align": "center", "size": "sm", "weight": "bold", "color": "#1E1A12" } ]
-            }
-          ]
-        },
-        "styles": { "hero": { "backgroundColor": "#1A1613" }, "body": { "backgroundColor": "#1A1613" }, "footer": { "backgroundColor": "#1A1613" } }
-      }
-    ]
+        {
+          "type": "box", "layout": "vertical", "flex": 1, "borderWidth": "1px", "borderColor": "#C9A96A", "cornerRadius": "8px",
+          "paddingTop": "11px", "paddingBottom": "11px",
+          "action": { "type": "uri", "label": "加菩語 LINE", "uri": "https://line.me/R/ti/p/@nkt7460n" },
+          "contents": [ { "type": "text", "text": "加菩語 LINE", "align": "center", "size": "sm", "weight": "bold", "color": "#E7D7B4" } ]
+        }
+      ]
+    },
+    "styles": { "hero": { "backgroundColor": "#1A1613" }, "body": { "backgroundColor": "#1A1613" }, "footer": { "backgroundColor": "#1A1613" } }
   }
 }
