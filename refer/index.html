@@ -225,8 +225,8 @@ src="https://www.facebook.com/tr?id=650382609038890&ev=PageView&noscript=1"/></n
 <script>
 (function(){
   "use strict";
-  // 之後在 LINE 開發者後台替本頁（refer/）建一個 LIFF，再把 ID 填進來即可開啟原生轉傳；留空則用 Web Share。
-  var LIFF_ID = "";
+  // LIFF「菩語轉介紹」（channel 2011689768，端點＝本頁）。在 LINE 內開本頁 → 分享鈕走原生 shareTargetPicker 送三格卡；非 LINE 環境自動退回 Web Share / 複製連結。
+  var LIFF_ID = "2011689768-2u6FYWUD";
   var liffReady = null;
   try{
     if(typeof liff!=="undefined" && LIFF_ID){
