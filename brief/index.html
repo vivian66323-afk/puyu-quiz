@@ -83,6 +83,35 @@ table.mx .cell .dot{width:16px;height:16px;border:1.5px solid var(--gold-soft);b
 table.mx .cell.sel .dot{background:var(--gold);border-color:var(--gold)}
 table.mx .cell.sel .dot::after{content:"";position:absolute;left:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#fff}
 
+/* ===== 逐櫃收納盤點（可點開的空間卡）===== */
+.zintro{font-size:13px;color:var(--muted);background:var(--paper);border-left:3px solid var(--gold-soft);padding:11px 15px;border-radius:0 6px 6px 0;margin-top:16px;line-height:1.85}
+.zgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+.zone{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;transition:border-color .15s}
+.zone.open{border-color:var(--gold-soft);box-shadow:0 6px 20px rgba(26,26,26,.05)}
+.zhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer;user-select:none}
+.zhead:hover{background:var(--sel)}
+.ztext b{font-family:"Noto Serif TC";font-size:15.5px;font-weight:600;display:block;line-height:1.4}
+.ztext span{font-size:12px;color:var(--muted)}
+.zright{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.zbadge{font-size:11px;color:var(--gold-txt);background:var(--paper);border:1px solid var(--gold-soft);border-radius:100px;padding:2px 10px;white-space:nowrap}
+.zchev{color:var(--gold);font-size:12px;width:14px;text-align:center}
+.zbody{padding:2px 17px 20px;border-top:1px solid var(--line)}
+.zq{margin-top:16px}
+.zq .zqh{font-size:13.5px;font-weight:500;color:#3d3a35;margin-bottom:9px;line-height:1.55}
+.zq .zm{color:var(--muted);font-weight:400;font-size:11px}
+.zopts{display:flex;flex-wrap:wrap;gap:7px}
+.zopt{border:1px solid var(--line);border-radius:100px;background:#fff;padding:8px 13px;font-size:13px;color:#4a4640;cursor:pointer;transition:all .12s;line-height:1.3;font-family:inherit}
+.zopt.sel{background:var(--gold);border-color:var(--gold);color:#fff}
+.zopt:active{transform:scale(.97)}
+.zin{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;font-family:inherit;font-size:13.5px;color:#3d3a35;line-height:1.7}
+textarea.zin{resize:vertical;min-height:64px}
+.zin::placeholder{color:#bcb5a8}
+.zsp{margin-top:17px;border-top:1px dashed var(--line);padding-top:14px}
+.zsp .zspt{font-size:11.5px;letter-spacing:.14em;color:var(--gold-txt);margin-bottom:9px}
+/* 摘要中的逐櫃區塊 */
+.zsum{margin:4px 0 12px}.zsum:last-child{margin-bottom:2px}
+.zsum .zst{font-family:"Noto Serif TC";font-size:13.5px;font-weight:600;color:var(--gold-txt);margin-bottom:3px}
+.zsum .zsl{font-size:13px;color:#2d2a25;line-height:1.75;padding-left:12px;border-left:2px solid var(--gold-soft);margin-bottom:2px}
 .footer{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
 .back{font-size:14px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:inherit}
 .next{font-family:inherit;font-size:15px;font-weight:500;padding:13px 34px;border-radius:100px;border:none;background:var(--ink);color:var(--cream);cursor:pointer;letter-spacing:.06em;transition:transform .15s}
@@ -306,6 +335,47 @@ const BRIEF = [
  {id:'e10',q:'目前最讓您頭痛的收納問題（越具體越好）',t:'area',ph:'例：玄關鞋子永遠放不進去、廚房小家電沒地方放'},
  {id:'e11',q:'陳設習慣',t:'single',o:['喜歡展示（收藏、藝術品、植物、書）','喜歡全部收起來，檯面淨空','介於中間','沒有陳設習慣']},
 ]},
+{key:'E+',title:'E＋｜逐櫃收納盤點',intro:'這一段最花時間，但也最值得——它讓櫃子真正貼合您的東西。不用一次填完：簽約後這 14 天裡，走到哪個空間、整理到哪個櫃子，再點開那一格補幾筆就好。拿不準尺寸、數量，拍張照片用 LINE 傳給設計師也可以。',items:[
+ {id:'e_inv',q:'逐櫃收納盤點（點開每個空間，確認要收什麼、怎麼收）',t:'zones',zones:[
+  {k:'entry',name:'玄關 · 鞋櫃',d:'鞋子、傘、包裹、外出小物',det:[
+    {k:'shoes',q:'鞋子總量（全家）',t:'single',o:['20 雙內','21–40 雙','41–60 雙','60 雙以上']},
+    {k:'tall',q:'有沒有需要留高的鞋 / 物件？',t:'multi',o:['長靴','安全帽','高筒球鞋','嬰兒車／推車','行李箱暫放','沒有']},
+    {k:'extra',q:'玄關還要收 / 放',t:'multi',o:['外套掛桿','雨傘','鑰匙、零錢','包裹暫放','全身鏡','口罩、消毒用品','寵物外出用品']}],
+   sp:['需要插座（烘鞋機、消毒燈）','鞋櫃要通風除臭','全身鏡要加背燈','要有坐著穿鞋的位置']},
+  {k:'closet',name:'主臥衣櫃 / 更衣室',d:'衣物長度、抽屜、層板、鏡、梳妝',det:[
+    {k:'hang',q:'吊掛衣物最長到哪？（決定吊桿高度，可複選）',t:'multi',o:['短：襯衫、上衣（約 90cm）','中：長褲、洋裝（約 110cm）','長：大衣、風衣（約 130cm）','特長：禮服／婚紗']},
+    {k:'hangamt',q:'需要吊掛的量',t:'single',o:['少（約 1 支桿）','中（約 2 支桿）','多（整面吊掛）']},
+    {k:'drawer',q:'抽屜數量（內衣、配件、摺疊衣物）',t:'single',o:['少（1–3 格）','中（4–6 格）','多（7 格以上）','還不確定']},
+    {k:'shelf',q:'層板 / 其他需求（數量、高度、各層放什麼）',t:'area',ph:'例：上方兩層放換季棉被；中段層板放包包，每格約高 35cm'},
+    {k:'acc',q:'還要收在衣櫃附近的',t:'multi',o:['包包（想立著放）','帽子','領帶、皮帶','飾品（淺抽＋絨布格）','行李箱','安全帽','梳妝／化妝區']}],
+   sp:['要穿衣鏡（可加背燈）','梳妝區要插座（吹風機、電捲棒）','要除濕／防潮','貴重品要留保險箱位置']},
+  {k:'kitchen',name:'廚房 · 電器 / 食材',d:'家電、鍋具、乾貨、庫存',det:[
+    {k:'appl',q:'需要固定位置的廚房家電',t:'multi',o:['電鍋','微波爐','烤箱／蒸烤箱','氣炸鍋','咖啡機','洗碗機','製冰機','氣泡水機','第二台冰箱／冷凍櫃']},
+    {k:'model',q:'有指定型號 / 尺寸的家電（填型號或寬度，之後好嵌入）',t:'area',ph:'例：BOSCH 蒸烤箱嵌入 60cm、對開冰箱寬 91cm、220V'},
+    {k:'store',q:'需要收的食材 / 庫存',t:'multi',o:['乾貨、罐頭','米、油、重物','保健食品','大量囤貨','酒','茶／咖啡','沒有特別']}],
+   sp:['電器櫃要散熱／可抽拉','要很多插座（小家電多）','要規劃回收／垃圾分類','水波爐、洗碗機需給排水或 220V']},
+  {k:'dining',name:'餐廳 · 餐櫃',d:'餐瓷、杯器、小家電',det:[
+    {k:'what',q:'餐櫃要收',t:'multi',o:['日常碗盤','成套餐瓷','玻璃杯／酒杯','茶具／咖啡器具','保鮮盒','小家電（電鍋、熱水瓶）','備品囤貨']},
+    {k:'show',q:'有想展示的嗎？',t:'single',o:['要展示（玻璃櫃／開放層板）','全部收起來','一部分展示','沒有特別']}],
+   sp:['要插座（茶水／咖啡吧台）','展示層要照明','要一塊備餐檯面']},
+  {k:'book',name:'書房 · 書櫃 / 工作',d:'書量、文件、事務機、收藏',det:[
+    {k:'amt',q:'書 / 資料的量',t:'single',o:['少（1–2 櫃）','中（3–5 櫃）','多（整面書牆）','電子為主，少量']},
+    {k:'what',q:'書房還要收 / 放',t:'multi',o:['文件、合約','事務機（印表機）','相本、紀念冊','收藏品展示','小孩作品','耗材、文具']},
+    {k:'note',q:'特殊尺寸 / 數量補充',t:'area',ph:'例：大開本畫冊 13 本（33×34cm）、模型 30 件想用玻璃櫃展示'}],
+   sp:['書桌要插座／網路孔','展示層要照明','事務機要散熱、走線']},
+  {k:'bath',name:'衛浴收納',d:'備品、毛巾、瓶罐、家電',det:[
+    {k:'what',q:'衛浴要收',t:'multi',o:['備品囤貨（衛生紙等）','毛巾、浴巾','瓶罐分類','吹風機等家電','清潔用品','化妝、保養品']}],
+   sp:['鏡櫃要加背燈','要電熱毛巾桿','要插座（吹風機、電動牙刷）','要暖風／除濕']},
+  {k:'store',name:'儲藏 · 雜物 / 季節',d:'行李箱、季節、清潔、囤貨',det:[
+    {k:'lug',q:'行李箱（幾個、幾吋）',t:'text',ph:'例：29吋 2 個、26吋 1 個、登機箱 1 個'},
+    {k:'what',q:'還要收',t:'multi',o:['季節寢具／衣物','電風扇／電暖器','清潔家電（吸塵器充電）','露營／戶外裝備','節慶裝飾','大量囤貨','工具箱']}],
+   sp:['要插座（吸塵器充電）','行李箱要可直接推進去的下格','要除濕']},
+  {k:'living',name:'客廳 · 影音 / 收藏',d:'設備、遊戲、玩具、展示',det:[
+    {k:'what',q:'客廳要收 / 放',t:'multi',o:['影音設備（擴大機、機上盒）','遊戲機','小孩玩具','藏書','收藏品展示','茶／酒','雜物（遙控、充電線）']},
+    {k:'toy',q:'小孩玩具收納',t:'single',o:['要大量，好收好拿','少量即可','沒有小孩玩具']}],
+   sp:['設備要散熱、走線','展示層要照明','掃地機器人基地（要插座）']},
+ ]},
+]},
 {key:'F',title:'F｜風格與美感',intro:'不確定沒關係。「不喜歡什麼」通常比「喜歡什麼」更有用。',items:[
  {id:'f1',q:'喜歡的風格（最多 3 項）',t:'multi',o:['現代簡約','無印／日系','北歐','現代輕奢','侘寂／自然質樸','美式','工業','新古典／法式','台式復古、老宅新生','混搭','不確定，請設計師引導']},
  {id:'f2',q:'哪一種空間氛圍最打動您？',t:'multi',o:['溫潤自然的木質感','侘寂留白的安靜','精緻俐落的飯店感','有故事的古典、收藏','現代簡約','大膽有個性','柔和療癒']},
@@ -354,6 +424,7 @@ function isAns(it){const v=A.ans[it.id];
   if(it.t==='multi')return Array.isArray(v)&&v.length>0;
   if(it.t==='group')return v&&Object.keys(v).some(k=>v[k]);
   if(it.t==='matrix')return v&&Object.keys(v).length>0;
+  if(it.t==='zones'){const o=v||{};return it.zones.some(z=>zCount(z,o[z.k]||{})>0);}
   return !!v;}
 function answered(){return allQs().filter(isAns).length;}
 
@@ -381,7 +452,7 @@ function render(){
   const s=BRIEF[cur];
   el('backBtn').style.visibility=cur===0?'hidden':'visible';
   el('nextBtn').textContent=cur===LAST?'完成 · 產出需求摘要':'下一步 →';
-  let h='<div class="step">'+s.key+' · 第 '+(cur+1)+' / '+BRIEF.length+' 段</div><div class="h2">'+s.title.replace(/^[A-G]｜/,'')+'</div>';
+  let h='<div class="step">'+s.key+' · 第 '+(cur+1)+' / '+BRIEF.length+' 段</div><div class="h2">'+s.title.replace(/^[A-G][＋+]?｜/,'')+'</div>';
   if(s.intro)h+='<div class="stepnote">'+s.intro+'</div>';
   h+='<div class="mprog"><div class="track"><i id="mb"></i></div><div class="pline" id="mt"></div></div>';
   let qn=0;
@@ -423,8 +494,52 @@ function field(it){
     it.rows.forEach(r=>{h+='<tr><td class="rl">'+r+'</td>'+it.cols.map(c=>'<td class="cell'+(m[r]===c?' sel':'')+'" onclick="setMx(\''+it.id+'\',\''+esc(r)+'\',\''+esc(c)+'\')"><div class="dot"></div></td>').join('')+'</tr>';});
     return h+'</table></div>';
   }
+  if(it.t==='zones'){
+    const data=v||{};
+    let h='<div class="zintro">下面每一格都是收起來的。點標題展開，就能確認那個空間要收什麼、怎麼收。先填有把握的，其他之後再回來補。</div><div class="zgrid">';
+    it.zones.forEach(z=>{
+      const zd=data[z.k]||{},filled=zCount(z,zd),open=ZOPEN===z.k;
+      h+='<div class="zone'+(open?' open':'')+'">'+
+        '<div class="zhead" onclick="zToggle(\''+it.id+'\',\''+z.k+'\')">'+
+          '<div class="ztext"><b>'+z.name+'</b><span>'+z.d+'</span></div>'+
+          '<div class="zright">'+(filled?'<span class="zbadge">已填 '+filled+' 項</span>':'')+'<span class="zchev">'+(open?'▲':'▼')+'</span></div>'+
+        '</div>'+
+        (open?'<div class="zbody">'+zBody(it,z,zd)+'</div>':'')+
+      '</div>';
+    });
+    return h+'</div>';
+  }
   return '';
 }
+let ZOPEN=null;
+function zCount(z,zd){let n=0;(z.det||[]).forEach(q=>{const x=zd[q.k];if(Array.isArray(x)?x.length:(x&&String(x).trim()))n++;});if(zd.special&&zd.special.length)n++;return n;}
+function zBody(it,z,zd){
+  let h='';
+  (z.det||[]).forEach(q=>{
+    h+='<div class="zq"><div class="zqh">'+q.q+(q.t==='multi'?' <span class="zm">可複選</span>':'')+'</div>';
+    if(q.t==='single'||q.t==='multi'){
+      const multi=q.t==='multi',sel=zd[q.k]||(multi?[]:'');
+      h+='<div class="zopts">'+q.o.map(op=>{const on=multi?sel.indexOf(op)>=0:sel===op;
+        return '<button type="button" class="zopt'+(on?' sel':'')+'" onclick="zPick(\''+it.id+'\',\''+z.k+'\',\''+q.k+'\',\''+esc(op)+'\','+multi+')">'+op+'</button>';}).join('')+'</div>';
+    }else if(q.t==='area'){
+      h+='<textarea class="zin" placeholder="'+av(q.ph)+'" oninput="zSet(\''+it.id+'\',\''+z.k+'\',\''+q.k+'\',this.value)">'+(zd[q.k]||'')+'</textarea>';
+    }else{
+      h+='<input class="zin" value="'+av(zd[q.k])+'" placeholder="'+av(q.ph)+'" oninput="zSet(\''+it.id+'\',\''+z.k+'\',\''+q.k+'\',this.value)">';
+    }
+    h+='</div>';
+  });
+  if(z.sp&&z.sp.length){
+    const sel=zd.special||[];
+    h+='<div class="zsp"><div class="zspt">這個空間附近的特殊需求</div><div class="zopts">'+
+      z.sp.map(op=>{const on=sel.indexOf(op)>=0;return '<button type="button" class="zopt'+(on?' sel':'')+'" onclick="zPick(\''+it.id+'\',\''+z.k+'\',\'special\',\''+esc(op)+'\',true)">'+op+'</button>';}).join('')+
+    '</div></div>';
+  }
+  return h;
+}
+function zEnsure(id,k){const o=A.ans[id]||{};if(!o[k])o[k]={};A.ans[id]=o;return o[k];}
+function zToggle(id,k){ZOPEN=ZOPEN===k?null:k;render();}
+function zPick(id,zk,qk,op,multi){const zd=zEnsure(id,zk);if(multi){const a=zd[qk]||[];const i=a.indexOf(op);if(i>=0)a.splice(i,1);else a.push(op);zd[qk]=a;}else{zd[qk]=zd[qk]===op?'':op;}save();render();}
+function zSet(id,zk,qk,val){const zd=zEnsure(id,zk);zd[qk]=val;save();progress();}
 function pick(id,op,multi){if(multi){const a=A.ans[id]||[];const i=a.indexOf(op);if(i>=0)a.splice(i,1);else a.push(op);A.ans[id]=a;}else A.ans[id]=op;save();render();}
 function setVal(id,val){A.ans[id]=val;save();progress();}
 function setGrp(id,k,val){const g=A.ans[id]||{};g[k]=val;A.ans[id]=g;save();if(BRIEF[cur].items.find(x=>x.id===id).fields.find(f=>f.k===k).t==='single')render();else progress();}
@@ -455,7 +570,9 @@ function buildSummary(){
   }
   BRIEF.forEach(s=>{
     let rows='';
-    s.items.forEach(it=>{ if(!it.id)return; const a=ansText(it);
+    s.items.forEach(it=>{ if(!it.id)return;
+      if(it.t==='zones'){rows+=zoneSummaryHTML(it);return;}
+      const a=ansText(it);
       rows+='<div class="sumrow"><div class="sq">'+it.q+'</div>'+
         (a?(it.feature==='story'?'<div class="sa free">'+escH(a)+'</div>':'<div class="sa">'+(Array.isArray(A.ans[it.id])?A.ans[it.id].map(x=>'<span class="chip">'+escH(x)+'</span>').join(''):(it.t==='single'?'<span class="chip">'+escH(a)+'</span>':escH(a)))+'</div>')
              :'<div class="sa empty">—</div>')+'</div>';
@@ -491,6 +608,14 @@ async function sendBriefToLine(){
   }
 }
 function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function zoneParts(z,zd){const parts=[];(z.det||[]).forEach(q=>{const x=zd[q.k];if(Array.isArray(x)?x.length:(x&&String(x).trim()))parts.push([q.q,Array.isArray(x)?x.join('、'):x]);});if(zd.special&&zd.special.length)parts.push(['特殊需求',zd.special.join('、')]);return parts;}
+function zoneSummaryHTML(it){
+  const data=A.ans[it.id]||{};let inner='';
+  it.zones.forEach(z=>{const zd=data[z.k]||{},parts=zoneParts(z,zd);if(!parts.length)return;
+    inner+='<div class="zsum"><div class="zst">'+escH(z.name)+'</div>'+parts.map(p=>'<div class="zsl">'+escH(p[0])+'：'+escH(p[1])+'</div>').join('')+'</div>';});
+  if(!inner)inner='<div class="sa empty">—（尚未填寫，簽約後可分批補）</div>';
+  return '<div class="sumrow"><div class="sq">逐櫃收納盤點</div><div class="sa">'+inner+'</div></div>';
+}
 function backToEdit(){el('s-sum').classList.remove('on');el('s-form').classList.add('on');cur=LAST;render();scrollTop0();}
 
 /* LINE 只送精簡摘要（避免全文超過 LINE 單則 text 5000 字上限導致送出失敗）；
@@ -522,7 +647,11 @@ function summaryText(){
   t+='地址：'+(c.addr||'—')+'\n';
   const prio=featVal('prio'),trade=featVal('trade');
   t+='最優先：'+((prio&&prio.join('、'))||'—')+'　取捨：'+(trade||'—')+'\n\n';
-  BRIEF.forEach(s=>{t+='＝＝'+s.title+'＝＝\n';s.items.forEach(it=>{if(!it.id)return;const a=ansText(it);t+='· '+it.q+'\n   → '+(a||'—')+'\n';});t+='\n';});
+  BRIEF.forEach(s=>{t+='＝＝'+s.title+'＝＝\n';s.items.forEach(it=>{if(!it.id)return;
+    if(it.t==='zones'){const data=A.ans[it.id]||{};let any=false;t+='· 逐櫃收納盤點：\n';
+      it.zones.forEach(z=>{const parts=zoneParts(z,data[z.k]||{});if(!parts.length)return;any=true;t+='  ['+z.name+']\n';parts.forEach(p=>{t+='    - '+p[0]+'：'+p[1]+'\n';});});
+      if(!any)t+='   → —\n';return;}
+    const a=ansText(it);t+='· '+it.q+'\n   → '+(a||'—')+'\n';});t+='\n';});
   return t;
 }
 function submitToStudio(){
