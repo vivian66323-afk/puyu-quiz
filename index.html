@@ -548,8 +548,8 @@ function render(){
   el('bar').style.width=((cur+2)/10*100)+'%';
   el('qnum').textContent=(cur+2)+' / 10';
   let html='<div class="qtitle">'+q.title+'</div><div class="qsub">憑直覺，三秒內選一個</div><div class="opts">';
-  q.options.forEach(o=>{
-    const arg=JSON.stringify(o.v).replace(/"/g,'&quot;')+','+q.w;
+  q.options.forEach((o,oi)=>{
+    const arg=JSON.stringify(o.v).replace(/"/g,'&quot;')+','+q.w+','+oi;
     if(q.type==='swatch'){
       html+='<div class="opt sw" role="button" tabindex="0" aria-label="'+o.label+'" onclick="pick('+arg+')" onkeydown="keyActivate(event)"><div class="sws">'+o.hex.map(h=>'<i style="background:'+h+'"></i>').join('')+'</div><div class="lbl">'+o.label+'</div></div>';
     }else{
@@ -562,8 +562,8 @@ function addScore(v,w,sign){
   scores[v[0]]=(scores[v[0]]||0)+sign*2*w;
   scores[v[1]]=(scores[v[1]]||0)+sign*1*w;
 }
-function pick(v,w){
-  picks[cur]={v:v,w:w}; addScore(v,w,1); cur++;
+function pick(v,w,oi){
+  var o=(QUIZ[cur].options||[])[oi]; picks[cur]={v:v,w:w,label:o?o.label:''}; addScore(v,w,1); cur++;
   if(cur<QUIZ.length){render();window.scrollTo(0,0);}
   else{renderState();show('s-state');}
 }
@@ -724,6 +724,21 @@ function leadHTML(best){
 function twTime(){
   try{ return new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}); }catch(e){ return new Date().toISOString(); }
 }
+/* 留資料時一起寄給菩語：每一題的作答＋結論頁全文 */
+function answersText(){
+  var cx=window._ctx||{}, out=['1. 先說，你現在面對的是哪一種？：'+(cx.n||'')];
+  QUIZ.forEach(function(q,i){ var p=picks[i]; out.push((i+2)+'. '+q.title+'：'+((p&&p.label)||'')); });
+  STQ.forEach(function(q,i){ var v=st[i]||0; out.push((i+9)+'. '+q+'：'+v+'（'+(SLAB[v-1]||'')+'）'); });
+  return out.join('\n');
+}
+function resultText(){
+  var c=el('card'); if(!c) return '';
+  var hide=c.querySelectorAll('#leadBox,.midcta,svg,.rlegend'), keep=[];
+  hide.forEach(function(x){ keep.push(x.style.display); x.style.display='none'; });
+  var t=(c.innerText||c.textContent||'');
+  hide.forEach(function(x,i){ x.style.display=keep[i]; });
+  return t.replace(/\n{3,}/g,'\n\n').trim().slice(0,6000);
+}
 function submitLead(){
   var err=el('ldErr'), btn=el('ldBtn');
   var name=(el('ldName').value||'').trim();
@@ -744,7 +759,8 @@ function submitLead(){
     stage:cx.n||'', band:b.name||'', score:window._sum||'',
     alt:(window._alt&&window._alt.zh)||'',
     src:(window.self!==window.top)?'官網嵌入':'直接開啟',
-    consent:'已勾選同意（'+LEAD_CONSENT_VER+'）'
+    consent:'已勾選同意（'+LEAD_CONSENT_VER+'）',
+    answers:answersText(), detail:resultText()
   };
   btn.disabled=true; btn.textContent='送出中…';
   logEvent('留資料','結論');
