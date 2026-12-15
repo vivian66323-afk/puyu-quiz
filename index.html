@@ -728,7 +728,7 @@ function twTime(){
 function answersText(){
   var cx=window._ctx||{}, out=['1. 先說，你現在面對的是哪一種？：'+(cx.n||'')];
   QUIZ.forEach(function(q,i){ var p=picks[i]; out.push((i+2)+'. '+q.title+'：'+((p&&p.label)||'')); });
-  STQ.forEach(function(q,i){ var v=st[i]||0; out.push((i+9)+'. '+q+'：'+v+'（'+(SLAB[v-1]||'')+'）'); });
+  STQ.forEach(function(q,i){ var v=st[i]||0; out.push((i+QUIZ.length+2)+'. '+q+'：'+v+'（'+(SLAB[v-1]||'')+'）'); });
   return out.join('\n');
 }
 function resultText(){
