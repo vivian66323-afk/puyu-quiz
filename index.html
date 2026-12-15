@@ -220,6 +220,25 @@ body{font-family:"Noto Sans TC",sans-serif;background:var(--cream);color:var(--i
 .axis .abar .adot{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--gold);transform:translateX(-50%);box-shadow:0 2px 6px rgba(26,26,26,.15)}
 .axis .aread{font-size:13px;color:#3d3a35;line-height:1.8;margin-top:9px}
 .axis .aread b{color:var(--gold-txt);font-weight:500}
+/* ===== 結論處：自願留資料（姓名／電話／Email＋個資同意）===== */
+.lead{margin-top:18px;text-align:left;background:#fff;border:1px solid var(--gold);border-radius:12px;padding:20px 18px 18px}
+.lead .lh{font-family:"Noto Serif TC";font-size:16.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.lead .ld{font-size:13.5px;line-height:1.8;color:#3d3a35;margin-bottom:14px}
+.lead .lf{display:block;font-size:12px;letter-spacing:.08em;color:var(--gold-txt);font-weight:500;margin-bottom:12px}
+.lead .lf input{display:block;width:100%;margin-top:5px;font-family:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:400}
+.lead .lf input:focus{outline:none;border-color:var(--gold)}
+.lead .lf em{font-style:normal;color:var(--muted);font-weight:300}
+.lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lead .ck{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.7;color:#3d3a35;margin:4px 0 8px;cursor:pointer}
+.lead .ck input{margin-top:4px;width:17px;height:17px;flex:none;accent-color:var(--gold)}
+.lead details{font-size:12px;color:var(--muted);margin-bottom:14px}
+.lead summary{cursor:pointer;color:var(--gold-txt);letter-spacing:.04em}
+.lead details p{margin-top:8px;line-height:1.75}
+.lead-btn{width:100%;font-family:inherit;font-size:15.5px;font-weight:500;padding:14px;border-radius:100px;border:none;background:var(--ink);color:var(--cream);cursor:pointer;letter-spacing:.06em}
+.lead-btn:disabled{opacity:.55;cursor:default}
+.lead .lerr{font-size:12.5px;color:#A4453A;margin-top:9px;min-height:1em}
+.lead .lok{font-family:"Noto Serif TC";font-size:15.5px;line-height:1.85;color:var(--ink)}
+.lead .lok small{display:block;font-family:"Noto Sans TC";font-size:12.5px;color:var(--muted);margin-top:6px}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -666,6 +685,78 @@ function logEvent(ev, pos){
   }catch(e){}
 }
 
+/* ===== 結論處自願留資料（姓名／電話／Email）=====
+   只有客人自己填寫並勾選同意才會送出；不填不影響看結果。
+   LEAD_URL 是 Zapier 接收網址，資料寫入 Google 試算表「官網洽詢紀錄」的「心理測驗」分頁。
+   留空＝預覽模式：畫面照常走完，但不送出任何資料。 */
+const LEAD_URL='';
+const LEAD_CONSENT_VER='v1 2026-12';
+const LEAD_CONSENT='我同意菩語國際設計蒐集以上資料（姓名、電話、Email 與本次測驗結果），用於設計諮詢聯繫。';
+function designerLabel(no){
+  var d=DESIGNER[no]; if(!d) return '';
+  var t=d.type.replace(/^你適合/,''); var k=t.indexOf('——'); return k>0?t.slice(0,k):t;
+}
+function leadHTML(best){
+  return '<div class="lead" id="leadBox">'+
+    '<div class="lh">想讓懂「'+best.zh+'」的設計師聯絡你嗎？</div>'+
+    '<p class="ld">留下稱呼和電話，菩語會依你的測驗結果，請適合這一型的設計師跟你聯繫。不留也沒關係，上面的結果都是你的。</p>'+
+    '<label class="lf">稱呼<input id="ldName" maxlength="30" autocomplete="name" placeholder="例：王小姐"></label>'+
+    '<label class="lf">手機或電話<input id="ldPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="例：0912-345-678"></label>'+
+    '<label class="lf">Email <em>（選填）</em><input id="ldEmail" type="email" inputmode="email" maxlength="80" autocomplete="email"></label>'+
+    '<div class="hp" aria-hidden="true"><input id="ldWeb" tabindex="-1" autocomplete="off"></div>'+
+    '<label class="ck"><input type="checkbox" id="ldAgree"><span>'+LEAD_CONSENT+'</span></label>'+
+    '<details><summary>個資蒐集告知</summary><p>'+
+      '蒐集者：菩語國際設計。<br>'+
+      '目的：依你的測驗結果，安排設計師與你聯繫、提供設計諮詢。<br>'+
+      '資料：稱呼、電話、Email（選填）與本次測驗結果。<br>'+
+      '使用範圍：僅菩語國際設計與負責聯繫你的合作設計師使用，不會提供給其他第三方，也不會用來寄送與諮詢無關的廣告。<br>'+
+      '保存期間：到你要求刪除為止。<br>'+
+      '你的權利：可隨時透過菩語官方 LINE 要求查詢、更正、停止使用或刪除你的資料。<br>'+
+      '不填寫的影響：不影響你看測驗結果，只是設計師無法主動聯絡你。'+
+    '</p></details>'+
+    '<button class="lead-btn" id="ldBtn" onclick="submitLead()">送出，請設計師聯絡我</button>'+
+    '<div class="lerr" id="ldErr"></div>'+
+  '</div>';
+}
+function twTime(){
+  try{ return new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}); }catch(e){ return new Date().toISOString(); }
+}
+function submitLead(){
+  var err=el('ldErr'), btn=el('ldBtn');
+  var name=(el('ldName').value||'').trim();
+  var phone=(el('ldPhone').value||'').trim();
+  var email=(el('ldEmail').value||'').trim();
+  var digits=phone.replace(/[^\d]/g,'');
+  err.textContent='';
+  if(!name){ err.textContent='請留下你的稱呼'; el('ldName').focus(); return; }
+  if(digits.length<8||digits.length>13||/[^\d\s\-+()#]/.test(phone)){ err.textContent='電話格式好像不太對，再看一下'; el('ldPhone').focus(); return; }
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent='Email 格式好像不太對，或者也可以留空'; el('ldEmail').focus(); return; }
+  if(!el('ldAgree').checked){ err.textContent='請勾選同意，我們才能用這些資料聯絡你'; return; }
+  if(el('ldWeb').value){ return; } /* 機器人填了隱藏欄位，靜默略過 */
+  var r=window._result||{}, b=window._band||{}, cx=window._ctx||{};
+  var data={
+    form:'心理測驗', time:twTime(), name:name, phone:phone, email:email,
+    type:r.zh||'', type_en:r.en||'', type_no:r.no||'',
+    designer:designerLabel(r.no),
+    stage:cx.n||'', band:b.name||'', score:window._sum||'',
+    alt:(window._alt&&window._alt.zh)||'',
+    src:(window.self!==window.top)?'官網嵌入':'直接開啟',
+    consent:'已勾選同意（'+LEAD_CONSENT_VER+'）'
+  };
+  btn.disabled=true; btn.textContent='送出中…';
+  logEvent('留資料','結論');
+  var done=function(preview){
+    el('leadBox').innerHTML='<div class="lok">收到了，'+name.replace(/[<>&"]/g,'')+'。<br>菩語會盡快請適合「'+(r.zh||'')+'」的設計師與你聯繫。'+
+      '<small>'+(preview?'（預覽版：這次資料沒有實際送出）':'想更快聊，也可以直接加菩語官方 LINE。')+'</small></div>';
+  };
+  if(!LEAD_URL){ done(true); return; }
+  try{
+    var body=new URLSearchParams(data);
+    fetch(LEAD_URL,{method:'POST',mode:'no-cors',body:body}).then(function(){ done(false); })
+      .catch(function(){ btn.disabled=false; btn.textContent='送出，請設計師聯絡我'; err.textContent='網路好像斷了，請再按一次，或直接加菩語官方 LINE'; });
+  }catch(e){ btn.disabled=false; btn.textContent='送出，請設計師聯絡我'; err.textContent='送出失敗，請直接加菩語官方 LINE'; }
+}
+
 function finish(){
   const sum=st.reduce((a,b)=>a+b,0);
   const band=BANDS.find(b=>sum<=b.max);
@@ -710,6 +801,7 @@ function finish(){
       (CAUT[best.no]?'<div class="caution"><div class="ch">一個溫柔的提醒</div><p>'+CAUT[best.no]+'</p></div>':'')+
       '<div class="dir"><div class="h">給你的設計方向</div><p>'+best.dir+'</p></div>'+
       (DESIGNER[best.no]?'<div class="finder"><div class="fh">適合你的設計師</div><p class="ftype">'+DESIGNER[best.no].type+'</p><div class="fl-h">找設計師時，看這幾點</div><ul>'+DESIGNER[best.no].look.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul><p class="fnote">'+DESIGNER_NOTE+'</p></div>':'')+
+      leadHTML(best)+
       '<div class="midcta"><p>想找這樣的設計師嗎？</p><button class="midcta-btn" onclick="toLine(\'上段\')">來 LINE 聊聊你家的可能 →</button><div class="midcta-sub">把你的測驗結果帶著聊，不用從頭說起</div></div>'+
       '<div class="act"><div class="hd">你的「留 · 捨 · 投資」行動卡</div>'+
         '<div class="r"><b>該留</b><span>'+act.k+'</span></div>'+
