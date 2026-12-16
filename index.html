@@ -628,7 +628,9 @@ function axesHTML(norm){
     {L:'傳承',R:'創新',lv:norm.傳承||0,rv:((norm.好奇||0)+(norm.表達||0))/2}
   ];
   return '<div class="axes">'+AX.map(function(a){
-    var tot=a.lv+a.rv||1, rp=Math.round(a.rv/tot*100), lean=rp<50?'L':'R', pole=lean==='L'?a.L:a.R, pct=lean==='L'?100-rp:rp;
+    /* 只有 8 題，另一端一次都沒選到就會算成 100%；顯示值封頂在 55–90%，橫條位置跟著顯示值走 */
+    var tot=a.lv+a.rv, raw=tot?Math.round(a.rv/tot*100):50, lean=raw<50?'L':'R', pole=lean==='L'?a.L:a.R,
+        pct=Math.max(55,Math.min(90,lean==='L'?100-raw:raw)), rp=lean==='L'?100-pct:pct;
     return '<div class="axis"><div class="arow"><span class="l '+(lean==='L'?'on':'off')+'">'+a.L+'</span><span class="r '+(lean==='R'?'on':'off')+'">'+a.R+'</span></div>'+
       '<div class="abar"><div class="afill" style="width:'+rp+'%"></div><div class="adot" style="left:'+rp+'%"></div></div>'+
       '<div class="aread">偏 <b>'+pole+'</b>（約 '+pct+'%）— '+AXREAD[pole]+'</div></div>';
